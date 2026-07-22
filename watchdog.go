@@ -47,7 +47,7 @@ func (e EscalationLevel) String() string {
 type AgentState struct {
 	AgentID      string
 	AgentType    string
-	ParentAgent  string          // Agent that spawned this one
+	ParentAgent  string // Agent that spawned this one
 	LastActivity time.Time
 	Level        EscalationLevel
 	LastNudge    time.Time
@@ -113,11 +113,11 @@ type TerminateFunc func(agentID, agentType string)
 //	ctx, cancel := context.WithCancel(context.Background())
 //	go w.Run(ctx)
 type Watchdog struct {
-	cfg       WatchdogConfig
-	agents    map[string]*AgentState
-	mu        sync.Mutex
-	onNudge    NudgeFunc
-	onEscalate EscalateFunc
+	cfg         WatchdogConfig
+	agents      map[string]*AgentState
+	mu          sync.Mutex
+	onNudge     NudgeFunc
+	onEscalate  EscalateFunc
 	onTerminate TerminateFunc
 }
 
